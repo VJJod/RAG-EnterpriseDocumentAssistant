@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Enterprise Document Assistant";
+}
+
+<div class="container mt-5">
+    <h1>Enterprise Document Assistant</h1>
+
+    <p class="lead">
+        AI-powered enterprise document search and question answering.
+    </p>
+
+    <div class="row mt-4">
+        <div class="col-md-6 mb-3">
+            <div class="card p-4 h-100">
+                <h4>Document Management</h4>
+                <p>Upload and manage PDF and DOCX documents.</p>
+                <a asp-controller="Documents"
+                   asp-action="Index"
+                   class="btn btn-primary">
+                    Manage Documents
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card p-4 h-100">
+                <h4>AI Document Assistant</h4>
+                <p>Ask questions about your enterprise documents.</p>
+                <a asp-controller="Chat"
+                   asp-action="Index"
+                   class="btn btn-success">
+                    Open AI Chat
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

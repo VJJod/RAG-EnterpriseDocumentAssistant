@@ -1,0 +1,44 @@
+﻿@model List<RAG_EnterpriseDocumentAssistant.Models.Document>
+
+@{
+    ViewData["Title"] = "Documents";
+}
+
+<div class="container mt-4">
+    <h2>Document Management</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <a asp-action="Upload" class="btn btn-primary mb-3">
+        Upload Document
+    </a>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>File Name</th>
+                <th>Type</th>
+                <th>Size (KB)</th>
+                <th>Status</th>
+                <th>Uploaded</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var document in Model)
+            {
+                <tr>
+                    <td>@document.FileName</td>
+                    <td>@document.ContentType</td>
+                    <td>@(document.FileSize / 1024)</td>
+                    <td>@document.Status</td>
+                    <td>@document.UploadedAt.ToLocalTime()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,35 @@
+﻿@model List<RAG_EnterpriseDocumentAssistant.Models.ChatMessage>
+
+@{
+    ViewData["Title"] = "AI Assistant";
+}
+
+<div class="container mt-4">
+    <h2>Enterprise AI Assistant</h2>
+
+    <div class="border rounded p-3 mb-3"
+         style="min-height:300px">
+
+        @foreach (var message in Model)
+        {
+            <div class="mb-3">
+                <strong>@message.Role:</strong>
+                <p>@message.Message</p>
+            </div>
+        }
+    </div>
+
+    <form asp-action="Ask" method="post">
+        <div class="input-group">
+            <input type="text"
+                   name="question"
+                   class="form-control"
+                   placeholder="Ask a question..."
+                   required />
+
+            <button type="submit" class="btn btn-primary">
+                Send
+            </button>
+        </div>
+    </form>
+</div>
