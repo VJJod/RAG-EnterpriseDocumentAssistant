@@ -6,3 +6,5 @@
 /RAG-EnterpriseDocumentAssistant/bin/Debug/net8.0
 /RAG-EnterpriseDocumentAssistant/obj
 /.vs
+/RAG-EnterpriseDocumentAssistant.Tests/bin/Debug/net8.0
+/RAG-EnterpriseDocumentAssistant.Tests/obj
