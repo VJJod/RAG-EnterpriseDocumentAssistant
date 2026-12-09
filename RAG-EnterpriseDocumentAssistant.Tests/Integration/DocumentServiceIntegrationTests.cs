@@ -4,7 +4,7 @@ using RAG_EnterpriseDocumentAssistant.Services;
 using RAG_EnterpriseDocumentAssistant.Tests.Helpers;
 using Xunit;
 
-namespace RAG_EnterpriseDocumentAssistant.Tests.Services
+namespace RAG_EnterpriseDocumentAssistant.Tests.Integration
 {
     public class DocumentServiceIntegrationTests
     {

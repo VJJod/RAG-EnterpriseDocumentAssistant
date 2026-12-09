@@ -7,4 +7,13 @@
     <RootNamespace>RAG_EnterpriseDocumentAssistant</RootNamespace>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.BedrockRuntime" Version="4.1.1.2" />
+    <PackageReference Include="AWSSDK.Extensions.NETCore.Setup" Version="4.1.0.5" />
+    <PackageReference Include="AWSSDK.S3" Version="4.1.4.1" />
+    <PackageReference Include="AWSSDK.SecurityToken" Version="4.1.3.1" />
+    <PackageReference Include="AWSSDK.SSO" Version="4.1.0.5" />
+    <PackageReference Include="AWSSDK.SSOOIDC" Version="4.1.0.5" />
+  </ItemGroup>
+
 </Project>

@@ -1,7 +1,12 @@
 ﻿
+using Amazon.BedrockRuntime;
+using Amazon.BedrockRuntime.Model;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using Moq;
+
 using RAG_EnterpriseDocumentAssistant.Models;
 using RAG_EnterpriseDocumentAssistant.Services;
-using Xunit;
 
 namespace RAG_EnterpriseDocumentAssistant.Tests.Services
 {
@@ -9,9 +14,63 @@ namespace RAG_EnterpriseDocumentAssistant.Tests.Services
     {
         private readonly ChatService _chatService;
 
+        private readonly Mock<IAmazonBedrockRuntime> _bedrockClientMock;
+
+        private readonly Mock<ILogger<ChatService>> _loggerMock;
+
         public ChatServiceTests()
         {
-            _chatService = new ChatService();
+            // Arrange: Create a mock Amazon Bedrock client.
+            _bedrockClientMock = new Mock<IAmazonBedrockRuntime>();
+
+            // Arrange: Create mock logger.
+            _loggerMock = new Mock<ILogger<ChatService>>();
+
+            // Arrange: Configure AWS settings for unit testing.
+            var awsSettings = Options.Create(new AwsSettings
+            {
+                Region = "us-east-1",
+
+                Bedrock = new BedrockSettings
+                {
+                    ChatModelId = "amazon.nova-lite-v1:0",
+                    EmbeddingModelId = "amazon.titan-embed-text-v2:0",
+                    EmbeddingDimensions = 1024
+                }
+            });
+
+            // Arrange: Create a simulated Amazon Bedrock response.
+            var bedrockResponse = new ConverseResponse
+            {
+                Output = new ConverseOutput
+                {
+                    Message = new Message
+                    {
+                        Role = ConversationRole.Assistant,
+
+                        Content = new List<ContentBlock>
+                {
+                    new ContentBlock
+                    {
+                        Text = "RAG stands for Retrieval Augmented Generation."
+                    }
+                }
+                    }
+                }
+            };
+
+            // Configure the mock Bedrock client to return the simulated response.
+            _bedrockClientMock
+                .Setup(client => client.ConverseAsync(
+                    It.IsAny<ConverseRequest>(),
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(bedrockResponse);
+
+            // Instantiate ChatService with mocked dependencies.
+            _chatService = new ChatService(
+                _bedrockClientMock.Object,
+                awsSettings,
+                _loggerMock.Object);
         }
 
         [Fact]
